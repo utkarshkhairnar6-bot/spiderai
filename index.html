@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiderNet AI – Autonomous Security Intelligence</title>
+    <meta name="description"
+        content="Deploy intelligent security agents that continuously monitor, analyze, and respond to threats across your entire infrastructure — without manual intervention.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #080c14;
+            --bg2: #0d1220;
+            --bg3: #111827;
+            --bg4: #1a2235;
+            --border: #1e2d47;
+            --border2: #253352;
+            --blue: #3b6ff5;
+            --blue2: #4f7cf7;
+            --blue-glow: rgba(59, 111, 245, .25);
+            --cyan: #22d3ee;
+            --cyan2: #06b6d4;
+            --green: #22c55e;
+            --green2: #16a34a;
+            --yellow: #f59e0b;
+            --red: #ef4444;
+            --red2: #dc2626;
+            --purple: #a855f7;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --text3: #64748b;
+            --risk-high: #ef4444;
+            --risk-med: #f59e0b;
+            --risk-low: #22c55e;
+            --risk-crit: #a855f7;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit
+        }
+
+        /* ── PAGES ── */
+        .page {
+            display: none;
+            min-height: 100vh
+        }
+
+        .page.active {
+            display: block
+        }
+
+        /* ══════════════════════════════
+   LANDING PAGE
+══════════════════════════════ */
+        #landing {
+            background: var(--bg);
+            position: relative;
+            overflow: hidden
+        }
+
+        /* Canvas stars background */
+        #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none
+        }
+
+        /* Nav */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            border-bottom: 1px solid transparent;
+            transition: all .3s
+        }
+
+        .nav.scrolled {
+            background: rgba(8, 12, 20, .9);
+            backdrop-filter: blur(20px);
+            border-color: var(--border)
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -.02em
+        }
+
+        .nav-brand .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 10px var(--blue)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center
+        }
+
+        .nav-links a {
+            font-size: .875rem;
+            color: var(--text2);
+            transition: color .2s
+        }
+
+        .nav-links a:hover {
+            color: var(--text)
+        }
+
+        .nav-cta {
+            background: var(--blue);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: .875rem;
+            font-weight: 500;
+            transition: all .2s;
+            border: none
+        }
+
+        .nav-cta:hover {
+            background: var(--blue2);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--blue-glow)
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            padding-top: 80px
+        }
+
+        .hero-left {
+            max-width: 560px
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 111, 245, .1);
+            border: 1px solid rgba(59, 111, 245, .3);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: .75rem;
+            color: var(--blue2);
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: .05em
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue);
+            animation: pulse-dot 2s infinite
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .6;
+                transform: scale(.8)
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -.03em;
+            margin-bottom: 20px
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text2);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 480px
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: .95rem;
+            border: none;
+            transition: all .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn-primary:hover {
+            background: var(--blue2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--blue-glow)
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: .95rem;
+            border: 1px solid var(--border2);
+            transition: all .2s
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            transform: translateY(-2px)
+        }
+
+        /* Hero right – capability card */
+        .hero-right {
+            margin-left: auto;
+            flex-shrink: 0
+        }
+
+        .cap-card {
+            background: rgba(13, 18, 32, .85);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            width: 340px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden
+        }
+
+        .cap-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 111, 245, .08), transparent);
+            pointer-events: none
+        }
+
+        .cap-label {
+            font-size: .65rem;
+            letter-spacing: .12em;
+            color: var(--text3);
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase
+        }
+
+        .cap-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .cap-item:last-child {
+            border-bottom: none
+        }
+
+        .cap-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--blue);
+            flex-shrink: 0;
+            box-shadow: 0 0 8px var(--blue)
+        }
+
+        .cap-item span {
+            font-size: .9rem;
+            color: var(--text2)
+        }
+
+        .cap-footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: .7rem;
+            color: var(--text3);
+            text-align: center;
+            letter-spacing: .04em
+        }
+
+        /* Metrics strip */
+        .metrics {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 48px 60px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(13, 18, 32, .5);
+            backdrop-filter: blur(10px)
+        }
+
+        .metric {
+            text-align: center
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .metric-label {
+            font-size: .75rem;
+            color: var(--text3);
+            margin-top: 4px;
+            letter-spacing: .04em
+        }
+
+        /* Features section */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 60px
+        }
+
+        .section-tag {
+            font-size: .7rem;
+            letter-spacing: .15em;
+            color: var(--blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -.03em;
+            margin-bottom: 16px
+        }
+
+        .section-desc {
+            color: var(--text2);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 520px;
+            margin-bottom: 60px
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .feat-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .feat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            opacity: 0;
+            transition: opacity .3s
+        }
+
+        .feat-card:hover {
+            border-color: var(--border2);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .4)
+        }
+
+        .feat-card:hover::before {
+            opacity: 1
+        }
+
+        .feat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 1.2rem
+        }
+
+        .feat-icon.blue {
+            background: rgba(59, 111, 245, .15);
+            border: 1px solid rgba(59, 111, 245, .3)
+        }
+
+        .feat-icon.cyan {
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .25)
+        }
+
+        .feat-icon.purple {
+            background: rgba(168, 85, 247, .1);
+            border: 1px solid rgba(168, 85, 247, .25)
+        }
+
+        .feat-icon.green {
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .25)
+        }
+
+        .feat-icon.yellow {
+            background: rgba(245, 158, 11, .1);
+            border: 1px solid rgba(245, 158, 11, .25)
+        }
+
+        .feat-icon.red {
+            background: rgba(239, 68, 68, .1);
+            border: 1px solid rgba(239, 68, 68, .25)
+        }
+
+        .feat-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px
+        }
+
+        .feat-card p {
+            font-size: .85rem;
+            color: var(--text2);
+            line-height: 1.6
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            position: relative;
+            z-index: 1;
+            margin: 0 60px 100px;
+            border-radius: 20px;
+            padding: 64px;
+            background: linear-gradient(135deg, rgba(59, 111, 245, .15), rgba(168, 85, 247, .1));
+            border: 1px solid rgba(59, 111, 245, .3);
+            text-align: center;
+            overflow: hidden
+        }
+
+        .cta-banner h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -.02em
+        }
+
+        .cta-banner p {
+            color: var(--text2);
+            margin-bottom: 32px;
+            font-size: 1.05rem
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 1;
+            padding: 40px 60px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .footer-copy {
+            font-size: .8rem;
+            color: var(--text3)
+        }
+
+        /* ══════════════════════════════
+   DASHBOARD
+══════════════════════════════ */
+        #dashboard {
+            display: none;
+            background: var(--bg)
+        }
+
+        #dashboard.active {
+            display: flex
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            flex-shrink: 0;
+            background: var(--bg2);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            height: 100vh
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .sidebar-brand .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .sidebar-brand .brand-text {
+            font-weight: 700;
+            font-size: .9rem
+        }
+
+        .sidebar-brand .brand-sub {
+            font-size: .6rem;
+            color: var(--text3);
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+            flex: 1
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            font-size: .82rem;
+            color: var(--text2);
+            cursor: pointer;
+            transition: all .2s;
+            border-left: 2px solid transparent;
+            margin: 2px 0
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, .04)
+        }
+
+        .nav-item.active {
+            color: var(--blue);
+            background: rgba(59, 111, 245, .08);
+            border-left-color: var(--blue)
+        }
+
+        .nav-item .ni {
+            width: 16px;
+            text-align: center
+        }
+
+        .sidebar-user {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 700;
+            flex-shrink: 0
+        }
+
+        .user-info .user-name {
+            font-size: .8rem;
+            font-weight: 500
+        }
+
+        .user-info .user-role {
+            font-size: .65rem;
+            color: var(--text3)
+        }
+
+        /* Main content */
+        .dash-main {
+            flex: 1;
+            overflow-y: auto;
+            height: 100vh
+        }
+
+        .dash-topbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg2);
+            position: sticky;
+            top: 0;
+            z-index: 50
+        }
+
+        .topbar-target {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .8rem
+        }
+
+        .topbar-target .label {
+            color: var(--text3)
+        }
+
+        .topbar-target .value {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: .78rem
+        }
+
+        .topbar-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: .72rem;
+            font-weight: 600
+        }
+
+        .topbar-status.active {
+            background: rgba(34, 211, 238, .1);
+            border: 1px solid rgba(34, 211, 238, .3);
+            color: var(--cyan)
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: blink 1.4s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .topbar-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: .72rem;
+            font-weight: 600
+        }
+
+        .badge-risk {
+            background: rgba(245, 158, 11, .1);
+            border: 1px solid rgba(245, 158, 11, .3);
+            color: var(--yellow)
+        }
+
+        .badge-done {
+            background: rgba(34, 197, 94, .1);
+            border: 1px solid rgba(34, 197, 94, .3);
+            color: var(--green)
+        }
+
+        .badge-running {
+            background: rgba(59, 111, 245, .1);
+            border: 1px solid rgba(59, 111, 245, .3);
+            color: var(--blue)
+        }
+
+        /* Pipeline */
+        .dash-content {
+            padding: 24px
+        }
+
+        .pipeline-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px
+        }
+
+        .section-header h2 {
+            font-size: .95rem;
+            font-weight: 600
+        }
+
+        .section-header small {
+            font-size: .75rem;
+            color: var(--text3)
+        }
+
+        .pipeline {
+            display: flex;
+            align-items: center;
+            gap: 0
+        }
+
+        .pipe-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative
+        }
+
+        .pipe-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -12px;
+            top: 16px;
+            color: var(--text3);
+            font-size: .8rem
+        }
+
+        .pipe-box {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            width: 100%;
+            text-align: center
+        }
+
+        .pipe-box .pipe-icon {
+            font-size: 1rem;
+            margin-bottom: 4px
+        }
+
+        .pipe-box .pipe-name {
+            font-size: .78rem;
+            font-weight: 500
+        }
+
+        .pipe-bar {
+            height: 3px;
+            background: var(--bg4);
+            border-radius: 3px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 3px
+        }
+
+        .pipe-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1.5s ease
+        }
+
+        .pipe-fill.green {
+            background: var(--green)
+        }
+
+        .pipe-fill.blue {
+            background: var(--blue)
+        }
+
+        .pipe-fill.yellow {
+            background: var(--yellow)
+        }
+
+        .pipe-counts {
+            display: flex;
+            justify-content: space-between;
+            font-size: .65rem;
+            color: var(--text3)
+        }
+
+        /* Two-col layout */
+        .dash-cols {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 20px
+        }
+
+        /* Live feed */
+        .feed-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .feed-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .feed-header h2 {
+            font-size: .95rem;
+            font-weight: 600
+        }
+
+        .feed-header small {
+            font-size: .75rem;
+            color: var(--text3)
+        }
+
+        .live-pill {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .7rem;
+            font-weight: 600;
+            color: var(--green)
+        }
+
+        .live-pill::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: blink 1.4s infinite
+        }
+
+        .feed-list {
+            padding: 12px
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: background .2s;
+            cursor: pointer;
+            border: 1px solid transparent
+        }
+
+        .feed-item:hover {
+            background: rgba(255, 255, 255, .03);
+            border-color: var(--border)
+        }
+
+        .feed-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .65rem;
+            color: var(--text3);
+            flex-shrink: 0;
+            padding-top: 2px;
+            min-width: 46px
+        }
+
+        .feed-body {}
+
+        .feed-agent {
+            font-size: .65rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            margin-bottom: 4px
+        }
+
+        .feed-agent.recon {
+            color: #60a5fa
+        }
+
+        .feed-agent.vuln {
+            color: #fb923c
+        }
+
+        .feed-agent.intel {
+            color: var(--purple)
+        }
+
+        .feed-agent.risk {
+            color: var(--yellow)
+        }
+
+        .feed-title {
+            font-size: .82rem;
+            font-weight: 500;
+            margin-bottom: 2px
+        }
+
+        .feed-sub {
+            font-size: .72rem;
+            color: var(--text3);
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .feed-badge {
+            margin-left: auto;
+            flex-shrink: 0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .65rem;
+            font-weight: 700;
+            height: fit-content
+        }
+
+        .fb-info {
+            background: rgba(100, 116, 139, .15);
+            color: var(--text3)
+        }
+
+        .fb-medium {
+            background: rgba(245, 158, 11, .15);
+            color: var(--yellow)
+        }
+
+        .fb-high {
+            background: rgba(239, 68, 68, .15);
+            color: var(--red)
+        }
+
+        .fb-crit {
+            background: rgba(168, 85, 247, .15);
+            color: var(--purple)
+        }
+
+        /* Risk breakdown card */
+        .risk-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px
+        }
+
+        .risk-card h3 {
+            font-size: .9rem;
+            font-weight: 600;
+            margin-bottom: 4px
+        }
+
+        .risk-total {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--yellow);
+            display: inline
+        }
+
+        .risk-total-label {
+            font-size: .75rem;
+            color: var(--text3)
+        }
+
+        .risk-breakdown {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .rb-item {}
+
+        .rb-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px
+        }
+
+        .rb-name {
+            font-size: .8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .rb-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%
+        }
+
+        .rb-score {
+            font-size: .8rem;
+            font-weight: 600
+        }
+
+        .rb-bar {
+            height: 4px;
+            background: var(--bg4);
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .rb-fill {
+            height: 100%;
+            border-radius: 4px
+        }
+
+        .risk-pie-legend {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .rpl-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .7rem;
+            color: var(--text2)
+        }
+
+        .rpl-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%
+        }
+
+        /* Critical findings */
+        .crit-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px
+        }
+
+        .crit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .crit-item:last-child {
+            border-bottom: none
+        }
+
+        .crit-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--bg4);
+            font-size: .7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--text2)
+        }
+
+        .crit-body {
+            flex: 1
+        }
+
+        .crit-name {
+            font-size: .8rem;
+            font-weight: 500;
+            margin-bottom: 2px
+        }
+
+        .crit-agent {
+            font-size: .65rem;
+            color: var(--text3)
+        }
+
+        .crit-label {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: .65rem;
+            font-weight: 700
+        }
+
+        .cl-crit {
+            background: rgba(168, 85, 247, .15);
+            color: var(--purple)
+        }
+
+        .cl-high {
+            background: rgba(239, 68, 68, .15);
+            color: var(--red)
+        }
+
+        .cl-med {
+            background: rgba(245, 158, 11, .15);
+            color: var(--yellow)
+        }
+
+        /* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp .6s ease forwards;
+            opacity: 0
+        }
+
+        .delay-1 {
+            animation-delay: .1s
+        }
+
+        .delay-2 {
+            animation-delay: .2s
+        }
+
+        .delay-3 {
+            animation-delay: .3s
+        }
+
+        .delay-4 {
+            animation-delay: .4s
+        }
+
+        /* Grid overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: linear-gradient(rgba(59, 111, 245, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 111, 245, .04) 1px, transparent 1px);
+            background-size: 60px 60px
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="stars-canvas"></canvas>
+    <div class="grid-overlay"></div>
+
+    <!-- ═══════════ LANDING PAGE ═══════════ -->
+    <div id="landing" class="page active">
+
+        <nav class="nav" id="mainNav">
+            <div class="nav-brand">
+                <div class="dot"></div>
+                SpiderNet AI
+            </div>
+            <div class="nav-links">
+                <a href="#architecture" onclick="scrollTo('architecture')">Architecture</a>
+                <a href="#technology" onclick="scrollTo('technology')">Technology</a>
+                <button class="nav-cta" onclick="showDashboard()">View Demo →</button>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero" id="heroSection">
+            <div class="hero-left fade-up">
+                <div class="hero-badge">AGENTIC CYBERSECURITY PLATFORM</div>
+                <h1>
+                    <span class="gradient">Autonomous<br>Security</span><br>Intelligence
+                </h1>
+                <p class="hero-desc">Deploy intelligent security agents that continuously monitor, analyze, and respond
+                    to threats across your entire infrastructure — without manual intervention.</p>
+                <div class="hero-btns">
+                    <button class="btn-primary" onclick="showDashboard()">
+                        <span>Explore Architecture</span> <span>→</span>
+                    </button>
+                    <button class="btn-outline" onclick="showDashboard()">View Prototype</button>
+                </div>
+            </div>
+
+            <div class="hero-right fade-up delay-2">
+                <div class="cap-card">
+                    <div class="cap-label">Core Capabilities</div>
+                    <div class="cap-item">
+                        <div class="cap-dot"></div><span>Multi-Agent Collaboration</span>
+                    </div>
+                    <div class="cap-item">
+                        <div class="cap-dot"></div><span>Autonomous Reconnaissance</span>
+                    </div>
+                    <div class="cap-item">
+                        <div class="cap-dot"></div><span>Human-in-the-Loop Control</span>
+                    </div>
+                    <div class="cap-footer">Enterprise-grade · SOC 2 Aligned · On-Premise Ready</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- METRICS -->
+        <div class="metrics">
+            <div class="metric">
+                <div class="metric-value" data-count="5">0</div>
+                <div class="metric-label">AGENTS ORCHESTRATED</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value" data-count="72">0</div>
+                <div class="metric-label">RISK SCORE (REAL-TIME)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value" data-count="247">0</div>
+                <div class="metric-label">THREATS DETECTED</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value" data-count="99.9" data-suffix="%">0%</div>
+                <div class="metric-label">UPTIME SLA</div>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <section class="section" id="architecture">
+            <div class="fade-up">
+                <div class="section-tag">Platform Architecture</div>
+                <h2 class="section-title">Built for Modern Threat Landscapes</h2>
+                <p class="section-desc">Five specialized agents work in concert to provide complete security coverage
+                    from recon to remediation.</p>
+            </div>
+            <div class="features-grid fade-up delay-1">
+                <div class="feat-card">
+                    <div class="feat-icon blue">🕵️</div>
+                    <h3>Recon Agent</h3>
+                    <p>Autonomous asset discovery via DNS enumeration, port scanning, and subdomain mapping across your
+                        entire attack surface.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon red">🛡️</div>
+                    <h3>Vulnerability Scanner</h3>
+                    <p>Continuous CVE matching against live infrastructure with CVSS scoring and exploitability
+                        assessment.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon purple">⚡</div>
+                    <h3>Threat Intel</h3>
+                    <p>Real-time correlation with threat intelligence feeds, IOC databases, and emerging attack pattern
+                        libraries.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon yellow">📊</div>
+                    <h3>Risk Engine</h3>
+                    <p>Composite risk scoring aggregating recon, vulnerability, and threat data into actionable severity
+                        rankings.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon green">📋</div>
+                    <h3>Report Generator</h3>
+                    <p>Executive-ready PDF reports and developer-friendly JSON exports with remediation roadmaps.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon cyan">🔗</div>
+                    <h3>SIEM Integration</h3>
+                    <p>Native connectors for Splunk, Elastic, and Microsoft Sentinel with real-time event streaming.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta-banner fade-up">
+            <h2>Ready to secure your infrastructure?</h2>
+            <p>See SpiderNet AI in action with a live demo against example.com</p>
+            <button class="btn-primary" onclick="showDashboard()">Launch Live Demo →</button>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="nav-brand">
+                <div class="dot"></div>SpiderNet AI
+            </div>
+            <div class="footer-copy">© 2026 SpiderNet AI Intelligence. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <div id="dashboard" class="page">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-icon">SN</div>
+                <div>
+                    <div class="brand-text">SpiderNet</div>
+                    <div class="brand-sub">AI Intelligence</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="setNav(this)"><span class="ni">⊞</span> Dashboard</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">🔍</span> Recon</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">🛡</span> Vulnerabilities</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">⚡</span> Threat Intel</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">📊</span> Risk Engine</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">📋</span> Reports</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">🖥</span> Assets</div>
+                <div class="nav-item" onclick="setNav(this)"><span class="ni">⚙</span> Settings</div>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-avatar">SO</div>
+                <div class="user-info">
+                    <div class="user-name">SOC Operator</div>
+                    <div class="user-role">admin@spidernet.ai</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main -->
+        <div class="dash-main">
+            <!-- Top bar -->
+            <div class="dash-topbar">
+                <div class="topbar-target">
+                    <span class="label">🌐 Target</span>
+                    <span class="value">example.com</span>
+                </div>
+                <div class="topbar-status active"><span class="status-dot"></span> Active Analysis</div>
+                <div class="topbar-badge badge-risk">⚠ Risk <strong id="riskScore">72</strong> High</div>
+                <div class="topbar-badge badge-done">✓ Recon Done</div>
+                <div class="topbar-badge badge-done">✓ Vulnerability Done</div>
+                <div class="topbar-badge badge-running">◌ Threat Intel Running</div>
+                <div style="margin-left:auto">
+                    <button class="btn-outline" style="padding:6px 16px;font-size:.78rem" onclick="backToLanding()">←
+                        Back to Home</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="dash-content">
+                <!-- Pipeline -->
+                <div class="pipeline-card">
+                    <div class="section-header">
+                        <h2>Agent Pipeline</h2>
+                        <small>5 agents orchestrated</small>
+                    </div>
+                    <div class="pipeline">
+                        <div class="pipe-step">
+                            <div class="pipe-box">
+                                <div class="pipe-icon">🕵️</div>
+                                <div class="pipe-name">Recon</div>
+                            </div>
+                            <div class="pipe-bar">
+                                <div class="pipe-fill green" id="p1" style="width:0%"></div>
+                            </div>
+                            <div class="pipe-counts"><span id="p1a">0</span><span>/6</span></div>
+                        </div>
+                        <div style="width:20px;flex-shrink:0"></div>
+                        <div class="pipe-step">
+                            <div class="pipe-box">
+                                <div class="pipe-icon">🛡️</div>
+                                <div class="pipe-name">Vuln Scan</div>
+                            </div>
+                            <div class="pipe-bar">
+                                <div class="pipe-fill green" id="p2" style="width:0%"></div>
+                            </div>
+                            <div class="pipe-counts"><span id="p2a">0</span><span>/8</span></div>
+                        </div>
+                        <div style="width:20px;flex-shrink:0"></div>
+                        <div class="pipe-step">
+                            <div class="pipe-box">
+                                <div class="pipe-icon">⚡</div>
+                                <div class="pipe-name">Threat Intel</div>
+                            </div>
+                            <div class="pipe-bar">
+                                <div class="pipe-fill blue" id="p3" style="width:0%"></div>
+                            </div>
+                            <div class="pipe-counts"><span id="p3a">0</span><span>/5</span></div>
+                        </div>
+                        <div style="width:20px;flex-shrink:0"></div>
+                        <div class="pipe-step">
+                            <div class="pipe-box">
+                                <div class="pipe-icon">📊</div>
+                                <div class="pipe-name">Risk Engine</div>
+                            </div>
+                            <div class="pipe-bar">
+                                <div class="pipe-fill blue" id="p4" style="width:0%"></div>
+                            </div>
+                            <div class="pipe-counts"><span id="p4a">0</span><span>/3</span></div>
+                        </div>
+                        <div style="width:20px;flex-shrink:0"></div>
+                        <div class="pipe-step">
+                            <div class="pipe-box">
+                                <div class="pipe-icon">📋</div>
+                                <div class="pipe-name">Report</div>
+                            </div>
+                            <div class="pipe-bar">
+                                <div class="pipe-fill yellow" id="p5" style="width:0%"></div>
+                            </div>
+                            <div class="pipe-counts"><span id="p5a">0</span><span>/2</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two col -->
+                <div class="dash-cols">
+                    <!-- Live Feed -->
+                    <div>
+                        <div class="feed-card">
+                            <div class="feed-header">
+                                <div>
+                                    <h2>Live Intelligence Feed</h2>
+                                    <small>Real-time agent activity for example.com</small>
+                                </div>
+                                <div class="live-pill">Live</div>
+                            </div>
+                            <div class="feed-list" id="feedList">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk + Critical -->
+                    <div>
+                        <div class="risk-card">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                                <h3>Risk Breakdown</h3>
+                                <div>Total <span class="risk-total" id="totalRisk">0</span><span
+                                        style="font-size:.75rem;color:var(--text3)">/100</span></div>
+                            </div>
+                            <div class="risk-breakdown">
+                                <div class="rb-item">
+                                    <div class="rb-top">
+                                        <div class="rb-name">
+                                            <div class="rb-dot" style="background:#60a5fa"></div>Recon Risk
+                                        </div>
+                                        <div class="rb-score" style="color:#60a5fa" id="reconScore">0</div>
+                                    </div>
+                                    <div class="rb-bar">
+                                        <div class="rb-fill" id="reconBar" style="width:0%;background:#60a5fa"></div>
+                                    </div>
+                                </div>
+                                <div class="rb-item">
+                                    <div class="rb-top">
+                                        <div class="rb-name">
+                                            <div class="rb-dot" style="background:var(--yellow)"></div>Vulnerability
+                                            Risk
+                                        </div>
+                                        <div class="rb-score" style="color:var(--yellow)" id="vulnScore">0</div>
+                                    </div>
+                                    <div class="rb-bar">
+                                        <div class="rb-fill" id="vulnBar" style="width:0%;background:var(--yellow)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="rb-item">
+                                    <div class="rb-top">
+                                        <div class="rb-name">
+                                            <div class="rb-dot" style="background:var(--red)"></div>Threat Correlation
+                                        </div>
+                                        <div class="rb-score" style="color:var(--red)" id="threatScore">0</div>
+                                    </div>
+                                    <div class="rb-bar">
+                                        <div class="rb-fill" id="threatBar" style="width:0%;background:var(--red)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="risk-pie-legend">
+                                <div class="rpl-item">
+                                    <div class="rpl-dot" style="background:#60a5fa"></div>Recon 35%
+                                </div>
+                                <div class="rpl-item">
+                                    <div class="rpl-dot" style="background:var(--yellow)"></div>Vulnerability 42%
+                                </div>
+                                <div class="rpl-item">
+                                    <div class="rpl-dot" style="background:var(--red)"></div>Threat 24%
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="crit-card">
+                            <div class="section-header" style="margin-bottom:12px">
+                                <h3 style="font-size:.9rem;font-weight:600">Top Critical Findings</h3>
+                                <small>5 items</small>
+                            </div>
+                            <div class="crit-item">
+                                <div class="crit-num">01</div>
+                                <div class="crit-body">
+                                    <div class="crit-name">Apache 2.4.49 …</div>
+                                    <div class="crit-agent">Vulnerability Agent</div>
+                                </div>
+                                <div class="crit-label cl-crit">Critical</div>
+                            </div>
+                            <div class="crit-item">
+                                <div class="crit-num">02</div>
+                                <div class="crit-body">
+                                    <div class="crit-name">CVE-2021-41773</div>
+                                    <div class="crit-agent">Threat Intel Agent</div>
+                                </div>
+                                <div class="crit-label cl-crit">CVSS 9.8</div>
+                            </div>
+                            <div class="crit-item">
+                                <div class="crit-num">03</div>
+                                <div class="crit-body">
+                                    <div class="crit-name">Port 8080 Exposed</div>
+                                    <div class="crit-agent">Recon Agent</div>
+                                </div>
+                                <div class="crit-label cl-high">High</div>
+                            </div>
+                            <div class="crit-item">
+                                <div class="crit-num">04</div>
+                                <div class="crit-body">
+                                    <div class="crit-name">OpenSSL 1.1.1k</div>
+                                    <div class="crit-agent">Vulnerability Agent</div>
+                                </div>
+                                <div class="crit-label cl-med">Medium</div>
+                            </div>
+                            <div class="crit-item">
+                                <div class="crit-num">05</div>
+                                <div class="crit-body">
+                                    <div class="crit-name">CORS Misconfiguration</div>
+                                    <div class="crit-agent">Recon Agent</div>
+                                </div>
+                                <div class="crit-label cl-med">Medium</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ══ Stars Canvas ══
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resizeCanvas() { canvas.width = innerWidth; canvas.height = innerHeight; }
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 120; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    r: Math.random() * 1.2 + 0.2, a: Math.random(), da: (Math.random() - 0.5) * 0.005,
+                    vx: (Math.random() - 0.5) * 0.1, vy: (Math.random() - 0.5) * 0.1
+                });
+            }
+        }
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const s of stars) {
+                s.x += s.vx; s.y += s.vy; s.a += s.da;
+                if (s.x < 0) s.x = canvas.width; if (s.x > canvas.width) s.x = 0;
+                if (s.y < 0) s.y = canvas.height; if (s.y > canvas.height) s.y = 0;
+                if (s.a < 0.1 || s.a > 1) s.da *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(147,197,253,${s.a})`;
+                ctx.fill();
+            }
+            // Draw lines between nearby stars
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dx = stars[i].x - stars[j].x, dy = stars[i].y - stars[j].y;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    if (d < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(stars[i].x, stars[i].y);
+                        ctx.lineTo(stars[j].x, stars[j].y);
+                        ctx.strokeStyle = `rgba(59,111,245,${0.15 * (1 - d / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawStars);
+        }
+        resizeCanvas(); initStars(); drawStars();
+        window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+        // ══ Nav scroll ══
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 40);
+        });
+
+        // ══ Metric counters ══
+        function animateCounters() {
+            document.querySelectorAll('[data-count]').forEach(el => {
+                const target = parseFloat(el.dataset.count);
+                const suffix = el.dataset.suffix || '';
+                let start = 0;
+                const step = target / 60;
+                const iv = setInterval(() => {
+                    start = Math.min(start + step, target);
+                    el.textContent = (Number.isInteger(target) ? Math.floor(start) : start.toFixed(1)) + suffix;
+                    if (start >= target) clearInterval(iv);
+                }, 16);
+            });
+        }
+        const obs = new IntersectionObserver(entries => {
+            if (entries[0].isIntersecting) { animateCounters(); obs.disconnect(); }
+        }, { threshold: .5 });
+        obs.observe(document.querySelector('.metrics'));
+
+        // ══ Page switching ══
+        function showDashboard() {
+            document.getElementById('landing').classList.remove('active');
+            document.getElementById('dashboard').classList.add('active');
+            document.getElementById('dashboard').style.display = 'flex';
+            startDashboard();
+        }
+        function backToLanding() {
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('landing').classList.add('active');
+        }
+
+        // ══ Nav item ══
+        function setNav(el) {
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // ══ Dashboard animations ══
+        let dashStarted = false;
+        function startDashboard() {
+            if (dashStarted) return;
+            dashStarted = true;
+            animatePipeline();
+            animateRisk();
+            populateFeed();
+        }
+
+        function animatePipeline() {
+            const steps = [
+                { bar: 'p1', count: 'p1a', total: 6, pct: 100 },
+                { bar: 'p2', count: 'p2a', total: 8, pct: 100 },
+                { bar: 'p3', count: 'p3a', total: 3, pct: 60 },
+                { bar: 'p4', count: 'p4a', total: 1, pct: 33 },
+                { bar: 'p5', count: 'p5a', total: 0, pct: 0 },
+            ];
+            steps.forEach((s, i) => {
+                setTimeout(() => {
+                    document.getElementById(s.bar).style.width = s.pct + '%';
+                    let c = 0;
+                    const target = s.total * s.pct / 100;
+                    const iv = setInterval(() => {
+                        c = Math.min(c + 0.2, target);
+                        document.getElementById(s.count).textContent = Math.round(c);
+                        if (c >= target) clearInterval(iv);
+                    }, 30);
+                }, i * 300);
+            });
+        }
+
+        function animateRisk() {
+            const scores = [{ id: 'reconScore', bar: 'reconBar', val: 25, pct: 62 }, { id: 'vulnScore', bar: 'vulnBar', val: 30, pct: 75 }, { id: 'threatScore', bar: 'threatBar', val: 17, pct: 56 }];
+            scores.forEach((s, i) => {
+                setTimeout(() => {
+                    let c = 0;
+                    const iv = setInterval(() => {
+                        c = Math.min(c + 0.5, s.val);
+                        document.getElementById(s.id).textContent = Math.floor(c);
+                        document.getElementById(s.bar).style.width = (c / s.val * s.pct) + '%';
+                        if (c >= s.val) clearInterval(iv);
+                    }, 20);
+                }, i * 200);
+            });
+            let r = 0;
+            const riv = setInterval(() => {
+                r = Math.min(r + 1, 72);
+                document.getElementById('totalRisk').textContent = r;
+                if (r >= 72) clearInterval(riv);
+            }, 15);
+        }
+
+        const feedData = [
+            { time: '14:32:07', agent: 'RECON', cls: 'recon', title: 'Discovered 4 subdomains via DNS enumeration', sub: 'api.example.com, staging.example.com, admin.example.com, cdn.example.com', badge: 'fb-info', blabel: 'Info' },
+            { time: '14:32:44', agent: 'RECON', cls: 'recon', title: 'Port scan completed — 12 open ports identified', sub: 'Notable: Port 8080 (HTTP proxy) exposed externally', badge: 'fb-medium', blabel: 'Medium' },
+            { time: '14:33:12', agent: 'VULN', cls: 'vuln', title: 'Apache 2.4.49 detected on primary host', sub: 'Known path traversal vulnerability — CVE-2021-41773', badge: 'fb-high', blabel: 'High' },
+            { time: '14:33:28', agent: 'VULN', cls: 'vuln', title: 'Outdated OpenSSL 1.1.1k identified', sub: 'Multiple known CVEs — recommend upgrade to 3.x', badge: 'fb-medium', blabel: 'Medium' },
+            { time: '14:34:01', agent: 'INTEL', cls: 'intel', title: 'CVE-2021-41773 matched in threat database', sub: 'Path traversal & RCE — CVSS 9.8 — actively exploited', badge: 'fb-crit', blabel: 'Critical' },
+            { time: '14:34:45', agent: 'RISK', cls: 'risk', title: 'Severity elevated to HIGH — score updated to 72', sub: 'Composite score: Recon 25 + Vuln 30 + Threat 17', badge: 'fb-high', blabel: 'High' },
+        ];
+
+        function populateFeed() {
+            const list = document.getElementById('feedList');
+            list.innerHTML = '';
+            feedData.forEach((f, i) => {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'feed-item';
+                    el.innerHTML = `
+        <div class="feed-time">${f.time}</div>
+        <div class="feed-body">
+          <div class="feed-agent ${f.cls}">${f.agent} AGENT</div>
+          <div class="feed-title">${f.title}</div>
+          <div class="feed-sub">${f.sub}</div>
+        </div>
+        <div class="feed-badge ${f.badge}">${f.blabel}</div>`;
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(8px)';
+                    list.appendChild(el);
+                    requestAnimationFrame(() => {
+                        el.style.transition = 'all .4s ease';
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    });
+                }, i * 400);
+            });
+        }
+    </script>
+</body>
+
+</html>
